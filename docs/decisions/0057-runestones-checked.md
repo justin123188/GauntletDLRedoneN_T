@@ -63,4 +63,31 @@ Checked here (2026-11-28, the owner's PC):
     glyph) is 1.17 to 1.45 times the original's. Their textures' mean is
     0.39, 0.38, 0.36 against the disc's 0.28, 0.28, 0.22.
 
-Not yet: the owner's choice on the install.
+## Installed
+
+2026-11-28 (the owner's "Install both"): the thirteen stones into their
+packages' folders, byte-identical to the review pack. Each package's
+materials.tsv gains a comment line and its rows from
+Runestone_material_additions.tsv (two rows in ITEMS_G, I, J and K, one
+in the others). So the ITEMS tables are no longer all identical
+(decisions/0047). ITEMS_C is a new folder, with the C1 stone and a
+table of the usual first line, the comment and its row. The eight
+previous tables (ITEMS_A, B, D, G, H, I, J, K) are kept as
+model_pack-ITEMS-runes-backup beside the game. To roll back, restore
+them and delete the thirteen stones and ITEMS_C.
+
+Checked in the installed game (an isolated APPDATA), from the cameras
+above:
+- All 13 stones load, one line each, with no messages. The glow is the
+  card's in all 13.
+- A1, A2, A3, B1, D2, D3 and E1 equal the checked frames, but for the
+  HUD's "LV 1" label (619 pixels, the owner's font).
+- B2, B3, C1, C2 and D1 differ more (640 to 33,451 pixels): the checked
+  runs had the disc's crystals and, for C2 in G1, no G1 pack. With the
+  scratch copy given a copy of the installed model pack, they equal the
+  installed game's, but for the label.
+- C3 in G4 differed by 2,593 pixels, 1,974 of them in a fire's flames
+  at the frame's edge. A second run of the installed game equals the
+  checked frame, but for the label: those flames vary from run to run.
+
+Not yet: the owner's look in the game.

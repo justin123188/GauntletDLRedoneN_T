@@ -74,4 +74,22 @@ Checked here (2026-11-28, the owner's PC):
     the disc's are soft, blurred streaks. They read lighter than the
     disc's: at d3 the wall is 16 to 20 % brighter.
 
-Not yet: the owner's choice on the install.
+## Installed
+
+2026-11-28 (the owner's "Install both"): the review pack's G1, all of
+G1's ground (68 files, 53 .glb, 88 MB), as model_pack\G1, byte-identical
+to the review pack. The previous G1 pack (the start area, areas A to C:
+53 files) is kept as model_pack-G1-areaC-backup\G1 beside the game. The
+exe is unchanged (5b8aaffd).
+
+Checked in the installed game (an isolated APPDATA) at d1 to d4:
+- All 53 pieces load with their light carried over, with no messages.
+- d1 and d4 equal the checked frames above, but for the HUD's "LV 1"
+  label (619 pixels, the owner's font; decisions/0047).
+- d2 and d3 differ more (107,685 and 132,411 pixels): the checked
+  frames had the disc's crystals, the installed game the new ones
+  (decisions/0052, 0053). With the scratch copy given a copy of the
+  installed model pack, its d2 and d3 equal the installed game's, but
+  for the label.
+
+Not yet: the owner's look in the game.
