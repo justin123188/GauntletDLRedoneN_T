@@ -750,7 +750,8 @@ memory. The port stays the base.
       2026-11-28 (decisions/0055): they pass; their glow light is a
       little paler (it takes the texture's colour). Installed the same
       day (the previous POWERUPS folder kept as
-      model_pack-POWERUPS-crystals-backup). The runestones next.
+      model_pack-POWERUPS-crystals-backup). The runestones next: the note
+      written 2026-11-28 (the art folder's Gems_Part2_Accepted.md).
 - [ ] M6, replacement ground for one level (a test; terrain then in each
       level's overhaul): the light carry-over and the checker built
       2026-11-26 (decisions/0035); the art brief for G1's start area
@@ -777,7 +778,8 @@ memory. The port stays the base.
       the western rock wall reads softer than the original's cracks.
       Installed the same day (the previous G1 pack kept as
       model_pack-G1-areaB-backup).
-      Area D next. The order after it (decisions/0044, the owner's choice):
+      Area D next: the note written 2026-11-28 (the art folder's
+      G1_Area_C_Accepted.md). The order after it (decisions/0044, the owner's choice):
       areas B to D, the junk chest's props, the gems while the game gets
       plant support and a look at G1's load time, then G1's buildings
       and plants. Plants through the model pack checked and fixed

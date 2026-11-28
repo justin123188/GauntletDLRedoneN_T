@@ -103,4 +103,21 @@ Checked in the installed game (an isolated APPDATA) at c1 to c4:
   and G1 pack, its c1 and c3 equal the installed game's, but for the
   label.
 
+## The note for area D
+
+2026-11-28, the art folder's G1_Ground/G1_Area_C_Accepted.md (the
+owner's "Yes, write them"). Beside the brief, it asks for area D:
+- **The original's colours, not only its mean.** It counts green and
+  brown texels (green over red, or red over green, by more than 4 of
+  255):
+  - the disc's GROUND_01: 24 % green and 40 % brown;
+  - yard.png: 5 % and 33 %;
+  - the disc's HILL_GROUND: 22 % and 39 %.
+- **Crisper cracks.** The brightness spread (the standard deviation of
+  luma over its mean): the disc's ROCK_WALL_02 57 %, rock.png 38 %,
+  rock_farm.png 48 %. Area D's walls go in a new texture (for example
+  rock_hill.png, under the same G1GROUND_rock row), so the installed
+  areas stay as they are.
+- **G1#051's 54 repeated triangles:** no round for them alone.
+
 Not yet: the owner's look in the game; area D.

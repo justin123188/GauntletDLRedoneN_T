@@ -64,4 +64,25 @@ cameras:
   files and rows), its A1 and G1 equal the installed game's, but for the
   label.
 
+## The note for part 3
+
+2026-11-28, the art folder's Gems/Gems_Part2_Accepted.md (the owner's
+"Yes, write them"). Measured for it:
+- **The runestones' glow colour.** gem_colour takes the texture whose
+  scaled mean colour has the widest spread between its channels. From
+  the export:
+  - the cards: 0.78 (blue), 0.87 (red), 1.00 (yellow, green);
+  - the stones: 0.21; the shadows: 0.37.
+- **In the game** (G1, GDL_DEBUG_GLOW=1, the scratch copy): RUNEC2
+  glows 0.83, 1.00, 0.00, the yellow card's colour.
+
+The note asks for two things:
+- the stone's overall colour with its weakest channel at least half its
+  strongest (a spread under 0.5);
+- a Runestone_material_additions.tsv with the thirteen `RUNE<id>_stone
+  stone` rows.
+
+ITEMS_C has no folder in the installed pack yet, so its stone (C1) will
+need a new folder and table.
+
 Not yet: the owner's look in the game; part 3, the runestones.
