@@ -198,19 +198,23 @@ The stones, each in its stone file's own frame, centred on the stone:
 
 | Rune | Package | Placed in | Glyph colour | The stone's file | Its bounds | The card: centre, half size |
 | --- | --- | --- | --- | --- | --- | --- |
-| A1 | ITEMS_A | A3 | blue | `RUNEA1RUNE3D#0.glb` | x -1.17 to 0.95, y -1.23 to 1.16, z -0.45 to 0.45 | (0.16, 0.01, 0.36), 0.39 × 0.76 |
-| A2 | ITEMS_K | K3 | blue | `RUNEA2RUNE3D.glb` | x -1.09 to 1.16, y -1.27 to 1.06, z -0.45 to 0.45 | (0.17, -0.11, 0.36), 0.66 × 0.79 |
-| A3 | ITEMS_K | K1 | blue | `RUNEA3RUNE3D#0.glb` | x -1.05 to 1.25, y -1.38 to 1.09, z -0.45 to 0.45 | (-0.11, -0.17, 0.36), 0.63 × 0.77 |
-| B1 | ITEMS_B | B1 | red | `RUNEB1RUNE3D.glb` | x -1.34 to 1.06, y -1.34 to 1.08, z -0.45 to 0.46 | (0.17, -0.16, 0.36), 0.62 × 0.81 |
-| B2 | ITEMS_I | I2 | red | `RUNEB2RUNE3D#0.glb` | x -1.07 to 1.15, y -1.34 to 1.11, z -0.45 to 0.45 | (0.06, -0.15, 0.36), 0.64 × 0.53 |
-| B3 | ITEMS_I | I3 | red | `RUNEB3RUNE3D.glb` | x -0.95 to 1.11, y -1.23 to 1.17, z -0.45 to 0.45 | (-0.17, 0.01, 0.36), 0.66 × 0.85 |
-| C1 | ITEMS_C | C1 | yellow | `RUNEC1RUNE3D_D1.glb` | x -1.16 to 1.09, y -1.41 to 1.05, z -0.45 to 0.47 | (0.08, -0.12, 0.36), 0.52 × 0.71 |
-| C2 | ITEMS_G | G1 | yellow | `RUNEC2RUNE3D_D2.glb` | x -1.05 to 1.38, y -1.38 to 1.05, z -0.45 to 0.49 | (-0.01, -0.28, 0.36), 0.56 × 0.88 |
-| C3 | ITEMS_G | G4 | yellow | `RUNEC3RUNE3D.glb` | x -1.11 to 1.10, y -1.23 to 1.23, z -0.45 to 0.45 | (0.01, -0.17, 0.36), 0.70 × 0.77 |
-| D1 | ITEMS_D | D2 | green | `RUNED1RUNE3D.glb` | x -1.16 to 1.16, y -1.20 to 1.20, z -0.45 to 0.45 | (0.02, 0.04, 0.36), 0.52 × 0.64 |
-| D2 | ITEMS_J | J6 | green | `RUNED2RUNE3D#0.glb` | x -1.29 to 0.98, y -1.36 to 1.14, z -0.45 to 0.45 | (0.11, -0.10, 0.36), 0.67 × 0.90 |
-| D3 | ITEMS_J | J4 | green | `RUNED3RUNE3D.glb` | x -1.07 to 1.27, y -1.42 to 1.06, z -0.45 to 0.45 | (-0.01, -0.21, 0.36), 0.62 × 0.73 |
-| E1 | ITEMS_H | H3 | green | `RUNEE1RUNE3D.glb` | x -2.32 to 2.32, y -1.32 to 1.32, z -0.45 to 0.45 | (0.10, 0.03, 0.36), 1.12 × 0.93 |
+| A1 | ITEMS_A | A3 | blue | `RUNEA1RUNE3D#0.glb` | x -1.17 to 0.95, y -1.23 to 1.16, z -0.45 to 0.45 | (-0.16, 0.01, 0.36), 0.39 × 0.76 |
+| A2 | ITEMS_K | K3 | blue | `RUNEA2RUNE3D.glb` | x -1.09 to 1.16, y -1.27 to 1.06, z -0.45 to 0.45 | (-0.17, -0.11, 0.36), 0.66 × 0.79 |
+| A3 | ITEMS_K | K1 | blue | `RUNEA3RUNE3D#0.glb` | x -1.05 to 1.25, y -1.38 to 1.09, z -0.45 to 0.45 | (0.11, -0.17, 0.36), 0.63 × 0.77 |
+| B1 | ITEMS_B | B1 | red | `RUNEB1RUNE3D.glb` | x -1.34 to 1.06, y -1.34 to 1.08, z -0.45 to 0.46 | (-0.17, -0.16, 0.36), 0.62 × 0.81 |
+| B2 | ITEMS_I | I2 | red | `RUNEB2RUNE3D#0.glb` | x -1.07 to 1.15, y -1.34 to 1.11, z -0.45 to 0.45 | (-0.06, -0.15, 0.36), 0.64 × 0.53 |
+| B3 | ITEMS_I | I3 | red | `RUNEB3RUNE3D.glb` | x -0.95 to 1.11, y -1.23 to 1.17, z -0.45 to 0.45 | (0.17, 0.01, 0.36), 0.66 × 0.85 |
+| C1 | ITEMS_C | C1 | yellow | `RUNEC1RUNE3D_D1.glb` | x -1.16 to 1.09, y -1.41 to 1.05, z -0.45 to 0.47 | (-0.08, -0.12, 0.36), 0.52 × 0.71 |
+| C2 | ITEMS_G | G1 | yellow | `RUNEC2RUNE3D_D2.glb` | x -1.05 to 1.38, y -1.38 to 1.05, z -0.45 to 0.49 | (0.01, -0.28, 0.36), 0.56 × 0.88 |
+| C3 | ITEMS_G | G4 | yellow | `RUNEC3RUNE3D.glb` | x -1.11 to 1.10, y -1.23 to 1.23, z -0.45 to 0.45 | (-0.01, -0.17, 0.36), 0.70 × 0.77 |
+| D1 | ITEMS_D | D2 | green | `RUNED1RUNE3D.glb` | x -1.16 to 1.16, y -1.20 to 1.20, z -0.45 to 0.45 | (-0.02, 0.04, 0.36), 0.52 × 0.64 |
+| D2 | ITEMS_J | J6 | green | `RUNED2RUNE3D#0.glb` | x -1.29 to 0.98, y -1.36 to 1.14, z -0.45 to 0.45 | (-0.11, -0.10, 0.36), 0.67 × 0.90 |
+| D3 | ITEMS_J | J4 | green | `RUNED3RUNE3D.glb` | x -1.07 to 1.27, y -1.42 to 1.06, z -0.45 to 0.45 | (0.01, -0.21, 0.36), 0.62 × 0.73 |
+| E1 | ITEMS_H | H3 | green | `RUNEE1RUNE3D.glb` | x -2.32 to 2.32, y -1.32 to 1.32, z -0.45 to 0.45 | (-0.10, 0.03, 0.36), 1.12 × 0.93 |
+
+The card centres were corrected on 2026-11-28 (decisions/0057). Their x was
+first given in the game's frame, where the stone files negate it; ChatGPT
+found this in part 3.
 
 - **Mind the names.** Some shadows have stone-like names:
   - `RUNEC2RUNE3D.glb` is C2's shadow; its stone is `RUNEC2RUNE3D_D2.glb`.
