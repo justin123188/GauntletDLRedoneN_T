@@ -83,4 +83,24 @@ Checked here (2026-11-28, the owner's PC):
     the camera the western wall (G1#051) reads softer than the
     original's crisp crack lines.
 
-Not yet: the owner's choice (the install, or a fix round), area D.
+## Installed
+
+2026-11-28 (the owner's "Install both"): the review pack's G1 (the start
+area and areas A to C: 53 files, 40 .glb, 67 MB) as model_pack\G1,
+byte-identical to the review pack. The previous G1 pack (the start area,
+areas A and B: 44 files) is kept as model_pack-G1-areaB-backup beside the
+game. The exe is unchanged (5b8aaffd).
+
+Checked in the installed game (an isolated APPDATA) at c1 to c4:
+- All 40 pieces load with their light carried over, with no messages.
+- c2 and c4 equal the checked frames above, but for the HUD's "LV 1"
+  label (619 pixels, the owner's font; decisions/0047).
+- c1 and c3 differ more (67,961 and 1,159 pixels). The checked frames
+  had the disc's crystals; the installed game has the new ones
+  (decisions/0052, 0053), and the difference is those crystals and their
+  glow on the ground.
+- With the scratch copy given the installed crystals, gargoyle pieces
+  and G1 pack, its c1 and c3 equal the installed game's, but for the
+  label.
+
+Not yet: the owner's look in the game; area D.

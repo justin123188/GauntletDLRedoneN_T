@@ -42,4 +42,26 @@ Checked here (2026-11-28, the owner's PC):
       off it is 426,372, so it is not the bloom.
   - **The simulation hashes:** decisions/0054's run had the pieces too.
 
-Not yet: the owner's choice on the install; part 3, the runestones.
+## Installed
+
+2026-11-28 (the owner's "Install both"): the three files into
+model_pack\POWERUPS, byte-identical to the review pack, and their three
+rows (GARGEAGL_gold, GARGLION_gold and GARGSERP_gold, metal bump=0.9
+rough=0.22, from the art folder's Gargoyle_material_additions.tsv)
+appended to its materials.tsv. The previous POWERUPS folder (the crystals
+and the treasure: 45 files) is kept as model_pack-POWERUPS-crystals-backup
+beside the game. To roll back, restore materials.tsv from it and delete
+the three GARG files.
+
+Checked in the installed game (an isolated APPDATA), from the close-up
+cameras:
+- The three files load at A1, C1 and G1, with no messages.
+- C1 equals the checked frame, but for the HUD's "LV 1" label (619
+  pixels, the owner's font).
+- A1 and G1 differ more (54,495 and 28,328 pixels). A1's checked frame
+  had the disc's blue crystal, and G1's had no G1 pack.
+- With the scratch copy as installed (the crystals, the G1 pack, these
+  files and rows), its A1 and G1 equal the installed game's, but for the
+  label.
+
+Not yet: the owner's look in the game; part 3, the runestones.
