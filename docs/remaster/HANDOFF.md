@@ -799,7 +799,12 @@ memory. The port stays the base.
       owner's choice 2026-12-01 (decisions/0058). Part 1 checked
       2026-12-02 (decisions/0059): it passes the checkers and the game.
       The ridge G1POLYSURF#049 across the first hilltop square reads as
-      a light slab, from its texture's placement.
+      a light slab, from its texture's placement. The owner chose to fix
+      it first (2026-12-02). The fix round (the art folder's
+      G1_BP_Part1_Fix.md) asks for it and the step wall G1POLYSURF#047:
+      both are flat, with light and dark faces. tools/blender/
+      check_faces.py measures the colour face by face. Part 1 is not
+      installed yet.
       The order after it (decisions/0044, the owner's choice):
       areas B to D, the junk chest's props, the gems while the game gets
       plant support and a look at G1's load time, then G1's buildings

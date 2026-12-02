@@ -351,3 +351,41 @@ the way" figure.
 - **A short note** of what changed, and of any kit made or reused.
 
 We will check each part in the game here.
+
+## Part 1 delivered
+
+2026-12-02: ChatGPT's 42 pieces in the art folder's
+G1_Buildings_Plants/review_pack/G1 (G1_BP_Part1_Handoff.md). Checked in
+decisions/0059: both checkers pass, and in the game the floors, the
+light, the frame times and the simulation hashes hold. The ridge
+G1POLYSURF#049 across the first hilltop square reads as a light slab.
+
+## Part 1 fix round
+
+2026-12-02 (the owner's "Let's fix the ridge first"): the art folder's
+G1_Buildings_Plants/G1_BP_Part1_Fix.md, with G1_BP_Part1_Fix_Views.png
+and checkers/check_faces.py (the repository's
+tools/blender/check_faces.py). It covers two flat rock walls on the
+hilltop: the ridge #049 and the step wall G1POLYSURF#047 at the second
+square.
+- **Both were left flat:** part1_rock.py fades the relief out within
+  about 2.6 units of walkable collision, and both lie within it.
+- **Their faces carry the new rock texture's light and dark patches:**
+  on #049, 1.42 to 1.55 and 0.67 to 0.77 of the disc's; on #047, 0.64 to
+  1.56.
+
+Asked for:
+- **The colour:** each of the disc's faces within 10 % per channel
+  (check_faces.py "all within").
+- **The look:** the other walls' plates and dark joints, by the joints in
+  the texture's placement or by relief:
+  - within the brief's 0.3;
+  - cut into the rock where a wall faces a walked square;
+  - "in the way" no worse;
+  - the seams closed.
+- **The textures:** rock_hill.png unchanged.
+- **The other flat pieces:** G1LOFTEDSU#130 rendered, and treated the
+  same if it reads as a slab; the moss strip G1POLYSURF#080 left as it
+  is.
+
+The other pieces stay as delivered.

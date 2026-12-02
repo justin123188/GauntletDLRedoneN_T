@@ -324,7 +324,8 @@ that one job.
    and north of the river. 87 kits of copies; 41 moving objects, which
    the model pack moves as it moves their originals. check_colour.py
    reads cut-outs and see-through materials where they show. Part 1
-   checked 2026-12-02 (decisions/0059).
+   checked 2026-12-02 (decisions/0059), with a fix round for its two
+   flat hilltop walls (check_faces.py measures face by face).
 8. **M8** Characters: rigid or skinned, your choice then.
 
 **Each step gets:**

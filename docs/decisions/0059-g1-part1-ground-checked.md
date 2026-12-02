@@ -120,4 +120,73 @@ patches than the disc's tiled 128-pixel one. In the seven views that
 reads as the walls' new look. Only the ridge stands out, where it
 crosses the walked floor.
 
-Not yet: the owner's look, and the install.
+## The owner's choice: fix first
+
+The owner, 2026-12-02: "Let's fix the ridge first." Part 1 is not
+installed until the fix round is checked.
+
+Checked for the fix round (2026-12-02, scratch m51):
+- **A test of the placement** (a test, not art): the delivered #049 with
+  its UVs shifted by (0.09375, 0.734375). The shift was picked by a search
+  over a 1/64 grid of shifts: 173 of the 4,096 put every face within 0.87
+  to 1.15 in luma.
+  - Its four faces come to 0.92 to 1.09 of the disc's per channel.
+  - In the summit view, on the pixels where the delivered and shifted
+    ridges differ, it draws 12.6, 18.8, 15.8. The disc draws 10.9, 15.7,
+    13.1 there, and the delivered ridge 17.5, 25.7, 23.1.
+  - It still reads as a smooth, flat slab: the placement accounts for
+    the brightness, but not for the look.
+- **The ridge is flat:** ChatGPT's light_distances gives 0 for #049.
+  part1_rock.py fades the relief to nothing within about 2.6 units of
+  walkable collision, and the ridge lies wholly within that distance of
+  the square. The disc's walls read as cracked stone from ROCK_WALL_02's
+  dark joints, and the delivered ones have neither joints nor relief.
+- **G1POLYSURF#047 has the same fault.** It is the wall of the raised
+  step at the second square (G1PPLANE515#0), by the rune pad.
+  - It is flat (0 in light_distances), and six of its seven faces are
+    off, at 0.64 to 1.56.
+  - Found by moving its UVs and seeing which pixels change: it shows in
+    the second square's views, and in a corner of the third's debug
+    view.
+  - In the second square's player view it draws at 0.63 of the disc's,
+    with one face near black; from the debug camera, 1.16.
+  - My part 1 check above missed it: I looked at the summit's views,
+    where it shows in 19 pixels.
+- **Two more flat pieces:**
+  - G1LOFTEDSU#130 is flat, and all three of its faces are off. Moving
+    its UVs changes nothing in the shelves' views, the nearest.
+  - G1POLYSURF#080, the moss strip above the farm, is flat by design.
+    It shows in 2,500 to 2,900 pixels of the farm views.
+- **A new checker, tools/blender/check_faces.py** (Blender's Python,
+  beside check_colour.py, whose readers it uses). For each of the
+  original's triangles of 1 square unit or more:
+  - the texture's mean under it, against the replacement's over its
+    triangles nearest that one (each new triangle to the original
+    triangle nearest its centre);
+  - a face marked when a channel is off by more than 10 %.
+
+  Its results:
+  - the 42 originals against themselves: 1.00 on all 379 faces;
+  - #049: faces 1 (1.42 to 1.55) and 2 (0.67 to 0.77) off;
+  - the shifted test: all within.
+  - On the delivered part 1, 38 of the 42 have a face off. So it is run
+    on a fix round's pieces only, not as a gate for the rest.
+  - It matches scratch m50's facetex.py on #049, within 0.02.
+
+**The fix round** (the art folder's G1_Buildings_Plants/G1_BP_Part1_Fix.md,
+with G1_BP_Part1_Fix_Views.png and checkers/check_faces.py) asks for #047
+and #049:
+- each face within 10 % of the disc's (check_faces.py "all within");
+- the other walls' look of plates and dark joints, by the joints in the
+  texture's placement (widen_rock_joints) or relief:
+  - within the brief's 0.3;
+  - cut into the rock where a wall faces a walked square;
+  - "in the way" no worse (#047 50, #049 32);
+  - the seams with the squares closed;
+- rock_hill.png unchanged (area D's installed walls share it);
+- #130 rendered, and treated the same if it reads as a slab; #080 left.
+
+The other pieces stay as delivered.
+
+Not yet: the fix round's delivery and check, the owner's look, and the
+install.
