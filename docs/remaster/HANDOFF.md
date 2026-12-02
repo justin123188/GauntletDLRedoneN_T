@@ -795,6 +795,8 @@ memory. The port stays the base.
       the plants and trees, then the buildings and props south and north
       of the river. The checkers now read cut-outs. Moving scenery
       replaced through the model pack follows its original (tested).
+      The ground scatter (models-plan V3) comes after G1's art, the
+      owner's choice 2026-12-01 (decisions/0058).
       The order after it (decisions/0044, the owner's choice):
       areas B to D, the junk chest's props, the gems while the game gets
       plant support and a look at G1's load time, then G1's buildings

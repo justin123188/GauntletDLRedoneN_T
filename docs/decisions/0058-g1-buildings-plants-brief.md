@@ -203,6 +203,24 @@ from the disc):
   - the 86 scenery textures;
 - checkers/ with the two updated checkers.
 
+## The ground scatter
+
+The owner asked (2026-12-01) whether short plants are coming to the
+ground itself. They are planned: models-plan V3, the extra scatter
+chosen as an option on 2026-11-22. The brief doesn't include it. It is
+the game's side, not ChatGPT's.
+
+**When: after G1's art** (the owner's choice, 2026-12-01).
+
+Proposed to the owner, not yet decided:
+- grass and a few flowers, about ankle high, only on walkable ground
+  typed grass. Each blade is coloured from the ground texture under it;
+- taller clumps and shrubs only off the walkable collision: slopes,
+  walls, the feet of buildings;
+- the plant sway, and perhaps bending aside around the heroes;
+- an F10 → Graphics switch and density, off in original mode;
+- drawn only, outside the simulation.
+
 ## Open
 
 - **The COLORS markers** (G1NS_MARKER#0 and #1, flat 5.6 and 6.3 unit

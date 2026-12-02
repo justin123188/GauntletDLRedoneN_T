@@ -143,7 +143,9 @@ ground, grass, foliage, water, lava, ice, cloth and skin.
   grass and reeds, which the owner finds weak.
 - **V3, extra scatter (optional).** Grass and flowers on grass-type ground:
   drawn only, no collision, the same layout every time (seeded per level),
-  with a density setting.
+  with a density setting. After G1's art, the owner's choice 2026-12-01
+  (decisions/0058, with the proposal: short cover on the walkable grass,
+  shrubs off it).
 
 ## Characters (after the scenery)
 
