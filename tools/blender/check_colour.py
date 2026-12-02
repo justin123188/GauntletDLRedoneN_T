@@ -25,6 +25,14 @@ deviation over its mean) at 0.5 units and at 2 units (the pattern that
 survives at the game's camera distance). Marks a channel of the mean off
 by more than the tolerance (new / original), and a contrast at the camera
 below that share of the original's.
+
+Cut-out and see-through materials (alphaMode MASK or BLEND; plants'
+leaves, decisions/0058) are measured where they show: each sample weighs
+by the alpha of the mip there (MASK: the texture cut at alphaCutoff
+first, so a mip's alpha is the share that shows, as the game's cut-out
+mipmaps keep it; BLEND: the alpha / 255), the mips averaging the colour
+weighted by alpha, and a material's share is of the area that shows.
+Opaque materials are measured as before, their alpha ignored.
 """
 import json
 import os
@@ -56,6 +64,13 @@ def load(path):
             js = json.loads(chunk)
         elif ct == 0x004E4942:
             bin_ = chunk
+    # The buffer in one file beside it, as the model pack reads it
+    # (tools/blender/share_data.py writes data/).
+    uri = (js.get("buffers") or [{}])[0].get("uri")
+    if bin_ is None and uri:
+        if os.path.isabs(uri) or ":" in uri or ".." in uri.replace("\\", "/").split("/"):
+            raise ValueError("%s: buffer %s is not a plain relative path" % (path, uri))
+        bin_ = open(os.path.join(os.path.dirname(path), uri), "rb").read()
     return js, bin_
 
 
@@ -118,7 +133,7 @@ def primitives(js, bin_):
 def png_decode(b):
     if b[:8] != b"\x89PNG\r\n\x1a\n":
         raise ValueError("not a PNG")
-    off, idat, pal = 8, [], None
+    off, idat, pal, trns = 8, [], None, None
     while off < len(b):
         n, t = struct.unpack(">I4s", b[off:off + 8])
         d = b[off + 8:off + 8 + n]
@@ -127,6 +142,8 @@ def png_decode(b):
             w, h, depth, ct, _, _, il = struct.unpack(">IIBBBBB", d)
         elif t == b"PLTE":
             pal = np.frombuffer(d, np.uint8).reshape(-1, 3)
+        elif t == b"tRNS":
+            trns = np.frombuffer(d, np.uint8)
         elif t == b"IDAT":
             idat.append(d)
         elif t == b"IEND":
@@ -159,34 +176,45 @@ def png_decode(b):
         out[y] = cur
         prev = cur
     img = out.reshape(h, w, ch)
+    # The alpha (0..255), None without an alpha channel or palette alpha.
+    alpha = None
     if ct == 3:
+        if trns is not None:
+            a = np.full(len(pal), 255, np.int32)
+            a[:len(trns)] = trns[:len(pal)]
+            alpha = a[img[:, :, 0]].astype(np.float64)
         img = pal[img[:, :, 0]].astype(np.int32)
-    elif ct in (0, 4):
+    elif ct == 4:
+        alpha = img[:, :, 1].astype(np.float64)
+    elif ct == 6:
+        alpha = img[:, :, 3].astype(np.float64)
+    if ct in (0, 4):
         img = np.repeat(img[:, :, :1], 3, 2)
-    return img[:, :, :3].astype(np.float64)
+    return img[:, :, :3].astype(np.float64), alpha
 
 
 def mip(img, f):
     f = max(1, min(f, img.shape[0], img.shape[1]))
     h, w = img.shape[0] // f * f, img.shape[1] // f * f
-    return img[:h, :w].reshape(h // f, f, w // f, f, 3).mean((1, 3))
+    return img[:h, :w].reshape(h // f, f, w // f, f, img.shape[2]).mean((1, 3))
 
 
 _images = {}
 
 
 def texture(path, js, bin_, mat):
-    """The material's base colour texture (None without one), its factor
-    and its name."""
+    """The material's base colour texture (None without one) and its alpha
+    (None without one), its factor, its name, its alphaMode and cutoff."""
     if mat is None:
-        return None, np.ones(3), "-"
+        return None, None, np.ones(3), "-", "OPAQUE", 0.5
     m = js["materials"][mat]
     pbr = m.get("pbrMetallicRoughness", {})
     fac = np.array(pbr.get("baseColorFactor", [1, 1, 1, 1])[:3], float)
     name = m.get("name", str(mat))
+    mode, cutoff = m.get("alphaMode", "OPAQUE"), float(m.get("alphaCutoff", 0.5))
     t = pbr.get("baseColorTexture")
     if t is None:
-        return None, fac, name
+        return None, None, fac, name, mode, cutoff
     src = js["textures"][t["index"]]["source"]
     im = js["images"][src]
     if "uri" in im:
@@ -198,7 +226,7 @@ def texture(path, js, bin_, mat):
         if key not in _images:
             v = js["bufferViews"][im["bufferView"]]
             _images[key] = png_decode(bin_[v.get("byteOffset", 0):v.get("byteOffset", 0) + v["byteLength"]])
-    return _images[key], fac, name
+    return _images[key] + (fac, name, mode, cutoff)
 
 
 def luma(c):
@@ -212,7 +240,9 @@ def measure(path, seed=1):
     rng = np.random.default_rng(seed)
     per, far = {}, {CLOSE: [], CAMERA: []}
     for pos, uv, idx, mat in primitives(js, bin_):
-        img, fac, name = texture(path, js, bin_, mat)
+        img, alpha, fac, name, mode, cutoff = texture(path, js, bin_, mat)
+        # A cut-out or see-through material, measured where it shows.
+        see = mode in ("MASK", "BLEND") and alpha is not None
         tri = idx.reshape(-1, 3)
         P = pos[tri]
         area = 0.5 * np.linalg.norm(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]), axis=1)
@@ -231,11 +261,28 @@ def measure(path, seed=1):
             else:
                 # The mip nearest that size, a power of two (the textures'
                 # sides divide it, so none is cropped).
-                m = mip(img, 2 ** max(0, int(round(np.log2(max(f / max(texel, 1e-9), 1.0))))))
+                k = 2 ** max(0, int(round(np.log2(max(f / max(texel, 1e-9), 1.0)))))
+                if see:
+                    # The colour averaged weighted by alpha, and the alpha
+                    # (a cut-out's cut first: its share that shows, as the
+                    # game's cut-out mipmaps keep it, texfilter.rs).
+                    eff = np.where(alpha >= 255 * cutoff, 255.0, 0.0) if mode == "MASK" else alpha
+                    am = mip(eff[..., None], k)[..., 0]
+                    m = mip(img * eff[..., None], k) / np.maximum(am, 1e-9)[..., None]
+                else:
+                    m = mip(img, k)
                 h, w = m.shape[:2]
                 x = np.floor(np.mod(at[..., 0], 1.0) * w).astype(int) % w
                 y = np.floor(np.mod(at[..., 1], 1.0) * h).astype(int) % h
                 c = m[y, x] * fac
+            if see:
+                shown = area[:, None] * (am[y, x] / 255.0)
+                far[f].append((luma(c).ravel(), shown.ravel()))
+                if f == CLOSE:
+                    a = per.setdefault(name, [0.0, np.zeros(3)])
+                    a[0] += shown.sum() / SAMPLES
+                    a[1] += (c * shown[..., None]).sum((0, 1)) / SAMPLES
+                continue
             far[f].append((luma(c).ravel(), np.repeat(area, SAMPLES)))
             if f == CLOSE:
                 a = per.setdefault(name, [0.0, np.zeros(3)])

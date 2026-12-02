@@ -315,6 +315,13 @@ that one job.
    plants with any of the three effects on, and CORN matches only as a
    word (decisions/0045). Plants keep their leaves as typed cards: the
    sway moves the texture. A sway of the shape is for later.
+   G1's buildings, props and plants: brief written 2026-12-01
+   (art-briefs/g1-buildings-plants.md, decisions/0058). 680 objects in
+   four parts: the rest of the ground first (42 pieces under other
+   names), then the plants and trees, then the buildings and props south
+   and north of the river. 87 kits of copies; 41 moving objects, which
+   the model pack moves as it moves their originals. check_colour.py
+   reads cut-outs and see-through materials where they show.
 8. **M8** Characters: rigid or skinned, your choice then.
 
 **Each step gets:**

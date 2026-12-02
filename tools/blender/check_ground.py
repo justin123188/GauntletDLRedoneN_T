@@ -32,6 +32,7 @@ way; grey not sampled; brighter the further off).
 """
 import json
 import math
+import os
 import struct
 import sys
 import zlib
@@ -82,6 +83,16 @@ def load(path):
             bin_ = chunk
     if js is None:
         raise SystemExit(f'{path} has no JSON chunk')
+    # The buffer in one file beside it, as the model pack reads it
+    # (tools/blender/share_data.py writes data/).
+    uri = (js.get('buffers') or [{}])[0].get('uri')
+    if not bin_ and uri:
+        if os.path.isabs(uri) or ':' in uri or '..' in uri.replace('\\', '/').split('/'):
+            raise SystemExit(f'{path}: buffer {uri} is not a plain relative path')
+        with open(os.path.join(os.path.dirname(path), uri), 'rb') as f:
+            bin_ = f.read(MAX_BYTES + 1)
+        if len(bin_) > MAX_BYTES:
+            raise SystemExit(f'{uri} is larger than the size policy')
     return js, bin_
 
 

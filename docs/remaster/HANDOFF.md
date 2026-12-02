@@ -787,7 +787,15 @@ memory. The port stays the base.
       G1_Area_C_Accepted.md). Area D checked 2026-11-28
       (decisions/0056): it passes, and G1's ground is complete (53
       pieces). Installed the same day (the previous G1 pack kept
-      as model_pack-G1-areaC-backup). The order after it (decisions/0044, the owner's choice):
+      as model_pack-G1-areaC-backup). G1's buildings, props and plants,
+      which finish the level: the brief written 2026-12-01
+      (art-briefs/g1-buildings-plants.md, decisions/0058, the art
+      folder's G1_Buildings_Plants). 680 objects in four parts, in this
+      order: the rest of the ground (42 pieces the ground briefs missed),
+      the plants and trees, then the buildings and props south and north
+      of the river. The checkers now read cut-outs. Moving scenery
+      replaced through the model pack follows its original (tested).
+      The order after it (decisions/0044, the owner's choice):
       areas B to D, the junk chest's props, the gems while the game gets
       plant support and a look at G1's load time, then G1's buildings
       and plants. Plants through the model pack checked and fixed
