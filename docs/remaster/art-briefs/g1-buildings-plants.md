@@ -398,3 +398,5 @@ joints are cut up to about 0.25 behind the disc's surface.
 - The ground: as the originals.
 - In the game: the ridge and the step wall at the disc's colour, within
   2 % from the cameras. #130 is a little lighter in its deep shadow.
+
+Installed 2026-12-09 (decisions/0060).

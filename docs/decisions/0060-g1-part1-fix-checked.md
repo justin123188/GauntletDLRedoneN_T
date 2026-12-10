@@ -114,6 +114,35 @@ Checked here (2026-12-09, the owner's PC; scratch m52):
 
 The fix round does what decisions/0059 asked.
 
-Not yet: the owner's look, and the install. The install would add the 42
-pieces, textures/ridge.png and the line `G1GROUND_ridge stone` to the
-installed G1 pack, keeping its table.
+## Installed
+
+2026-12-09 (the owner's "Install part 1"):
+- **The backup:** the previous G1 pack (the start area and areas A to D,
+  68 files, decisions/0056) is kept as model_pack-G1-areaD-backup\G1
+  beside the game. It is identical to the pack it copies, file by file.
+- **What went in:**
+  - the review pack's 42 .glb, added to model_pack\G1;
+  - textures/ridge.png;
+  - the line `G1GROUND_ridge stone`, appended to the installed table,
+    which stays (13 lines).
+- **The pack now:** model_pack\G1 is byte-identical to the pack checked
+  above: 95 .glb, 111 files, 96 MB. The model pack holds 1,144 .glb,
+  1,484 files and 430 MB. The exe is unchanged (5b8aaffd).
+
+Checked in the installed game (an isolated APPDATA) at the summit (the
+debug camera and the player's view), the second square (both) and #130
+(both):
+- All 95 pieces load with their light carried over, with no messages.
+- **On the three walls,** the installed game draws as the checked
+  frames: in the summit view 5 of the ridge's 40,951 pixels differ by
+  more than 8, and in the other views none. The walls' means are equal
+  to 0.1.
+- **#130 from ChatGPT's camera** differs from its checked frame only in
+  the HUD's "LV 1" label (619 pixels, the owner's font; decisions/0047).
+- **The other views** differ outside the walls too: the label, and
+  560 to 14,147 pixels by more than 8 at the screen's left and bottom.
+  Most likely these are the installed game's other replacements
+  (decisions/0056), which the scratch copy lacks. That is not checked
+  here.
+
+Not yet: the owner's look in the game.

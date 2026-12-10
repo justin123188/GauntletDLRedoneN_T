@@ -807,7 +807,9 @@ memory. The port stays the base.
       (#047, #049 and #130 rebuilt in a new texture, ridge.png, a redraw
       of the disc's cracked stone) was checked 2026-12-09
       (decisions/0060): the walls read as the disc's cracked stone, at
-      its colour. Part 1 is not installed yet.
+      its colour. Part 1 was installed 2026-12-09 (the owner's "Install
+      part 1"): G1's pack is now 95 pieces, and the previous one is kept
+      as model_pack-G1-areaD-backup\G1 beside the game.
       The order after it (decisions/0044, the owner's choice):
       areas B to D, the junk chest's props, the gems while the game gets
       plant support and a look at G1's load time, then G1's buildings
