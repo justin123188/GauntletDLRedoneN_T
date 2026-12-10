@@ -803,8 +803,11 @@ memory. The port stays the base.
       it first (2026-12-02). The fix round (the art folder's
       G1_BP_Part1_Fix.md) asks for it and the step wall G1POLYSURF#047:
       both are flat, with light and dark faces. tools/blender/
-      check_faces.py measures the colour face by face. Part 1 is not
-      installed yet.
+      check_faces.py measures the colour face by face. The fix round
+      (#047, #049 and #130 rebuilt in a new texture, ridge.png, a redraw
+      of the disc's cracked stone) was checked 2026-12-09
+      (decisions/0060): the walls read as the disc's cracked stone, at
+      its colour. Part 1 is not installed yet.
       The order after it (decisions/0044, the owner's choice):
       areas B to D, the junk chest's props, the gems while the game gets
       plant support and a look at G1's load time, then G1's buildings

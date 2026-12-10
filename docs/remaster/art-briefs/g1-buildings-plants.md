@@ -389,3 +389,12 @@ Asked for:
   is.
 
 The other pieces stay as delivered.
+
+Delivered 2026-12-03 (passed on 2026-12-09), checked in decisions/0060.
+#047, #049 and #130 were rebuilt in a new texture, ridge.png. It redraws
+the disc's ROCK_WALL_02 at 1024 px with traced plate joints, and the
+joints are cut up to about 0.25 behind the disc's surface.
+- check_faces.py: all 14 faces within, at 0.95 to 1.10.
+- The ground: as the originals.
+- In the game: the ridge and the step wall at the disc's colour, within
+  2 % from the cameras. #130 is a little lighter in its deep shadow.

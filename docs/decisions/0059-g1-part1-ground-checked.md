@@ -190,3 +190,5 @@ The other pieces stay as delivered.
 
 Not yet: the fix round's delivery and check, the owner's look, and the
 install.
+
+The fix round came back and is checked in decisions/0060.
